@@ -1,6 +1,8 @@
 import random
 import time
 import threading
+import csv
+from datetime import datetime
 
 battery =  100
 webshooter_battery = 100
@@ -123,6 +125,7 @@ while running:
     print("===============================")
 
     data = {
+        "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "mode": mode,
         "speed": speed,
         "battery": battery,
@@ -133,9 +136,12 @@ while running:
         "webshooter_fluid": webshooter_fluid
     }
 
-    data_log.append(data)   
+    data_log.append(data)  
 
     time.sleep(1)
 
-    print("Records:", len(data_log))
-
+if data_log:
+    with open("iron_spider_data.csv", "w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=data_log[0].keys())
+        writer.writeheader()
+        writer.writerows(data_log) 
