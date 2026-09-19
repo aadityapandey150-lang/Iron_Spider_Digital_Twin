@@ -1,5 +1,6 @@
 import random
 import time
+import threading
 
 battery =  100
 webshooter_battery = 100
@@ -9,9 +10,52 @@ left_arm = 0
 right_arm = 0
 left_direction = 1
 right_direction = 1
-mode = str(input("Enter mode (idle/walk/run/dash): "))
+mode = "idle"
+running = True
+data_log = []
 
-while True:
+
+def shoot_web():
+    global webshooter_battery, webshooter_fluid
+
+    if webshooter_battery <= 0:
+        print("Web-shooter battery empty!")
+
+    elif webshooter_fluid <= 0:
+        print("Web fluid empty!")
+
+    else:
+        webshooter_battery -= 0.1
+        webshooter_fluid -= 0.5
+        print("🕷️ Web deployed!")
+
+
+def get_command():
+    global mode, running
+
+    while running:
+
+        command = input("> ").lower()
+
+        if command in ["idle", "walk", "run", "dash"]:
+            mode = command
+
+        elif command == "web":
+            shoot_web()
+
+        elif command == "exit":
+            running = False
+            break
+
+        else:
+            print("Unknown command!")
+
+
+input_thread = threading.Thread(target=get_command)
+input_thread.start()
+
+
+while running:
 
     if mode == "idle":
         speed = 0
@@ -62,16 +106,6 @@ while True:
     if right_arm <= 0:
         right_direction = 1
 
-    webshooter_battery -= 0.1   #0.1
-    if webshooter_battery < 0:
-            webshooter_battery = 0
-            print("Warning: Charge Your Webshooters!!")
-
-    webshooter_fluid -= 0.5    #0.5
-    if webshooter_fluid < 0:
-         webshooter_fluid = 0
-         print("Warning: Refill Your Webshooters!!")
-
 
     print("====== IRON SPIDER STATUS ======")
 
@@ -88,4 +122,20 @@ while True:
 
     print("===============================")
 
+    data = {
+        "mode": mode,
+        "speed": speed,
+        "battery": battery,
+        "temperature": temperature,
+        "left_arm": left_arm,
+        "right_arm": right_arm,
+        "webshooter_battery": webshooter_battery,
+        "webshooter_fluid": webshooter_fluid
+    }
+
+    data_log.append(data)   
+
     time.sleep(1)
+
+    print("Records:", len(data_log))
+
