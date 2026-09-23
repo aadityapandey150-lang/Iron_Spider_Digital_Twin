@@ -20,17 +20,163 @@
 
 <body>
 
-    <div id="app">
+<div id="app">
 
-        <div id="loading">
-            LOADING SUIT...
+    <div id="loading">LOADING SUIT...</div>
+
+    <canvas id="suitCanvas"></canvas>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div>
+            <div class="system-name">IRON SPIDER</div>
+            <div class="system-sub">DIGITAL TWIN // MARK I</div>
         </div>
 
-        <canvas id="suitCanvas"></canvas>
+        <div class="status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </header>
 
+    <!-- LEFT HUD -->
+    <section class="hud left-hud">
+
+        <div class="panel">
+            <div class="panel-title">POWER CORE</div>
+
+            <div class="big-value">
+                <span id="battery">87</span><small>%</small>
+            </div>
+
+            <div class="progress">
+                <div id="batteryBar" class="progress-fill"></div>
+            </div>
+
+            <div class="small-label">ENERGY RESERVE</div>
+        </div>
+
+
+        <div class="panel">
+            <div class="panel-title">THERMAL</div>
+
+            <div class="big-value">
+                <span id="temperature">32</span><small>°C</small>
+            </div>
+
+            <div class="thermal-status" id="thermalStatus">
+                NORMAL
+            </div>
+        </div>
+
+
+        <div class="panel">
+            <div class="panel-title">MOBILITY</div>
+
+            <div class="stat-row">
+                <span>SPEED</span>
+                <strong><span id="speed">24</span> KM/H</strong>
+            </div>
+
+            <div class="stat-row">
+                <span>LEFT ARM</span>
+                <strong><span id="leftArm">72</span>°</strong>
+            </div>
+
+            <div class="stat-row">
+                <span>RIGHT ARM</span>
+                <strong><span id="rightArm">45</span>°</strong>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT HUD -->
+    <section class="hud right-hud">
+
+        <div class="panel">
+            <div class="panel-title">SUIT MODE</div>
+
+            <div class="mode" id="mode">
+                COMBAT
+            </div>
+
+            <div class="mode-indicator"></div>
+        </div>
+
+
+        <div class="panel">
+    <div class="panel-title">WEB-SHOOTER</div>
+
+    <div class="stat-row">
+        <span>BATTERY</span>
+        <strong>
+            <span id="webBattery">100</span>%
+        </strong>
     </div>
 
-    <script type="module" src="script.js"></script>
+    <div class="progress">
+        <div
+            id="webBatteryBar"
+            class="progress-fill"
+            style="width: 100%;">
+        </div>
+    </div>
+
+    <div class="stat-row">
+        <span>FLUID</span>
+        <strong>
+            <span id="webFluid">100</span>%
+        </strong>
+    </div>
+
+    <div class="progress">
+        <div
+            id="webFluidBar"
+            class="progress-fill"
+            style="width: 100%;">
+        </div>
+    </div>
+</div>
+
+
+        <div class="panel">
+            <div class="panel-title">DIAGNOSTICS</div>
+
+            <div class="diagnostic">
+                <span>CORE</span>
+                <span class="ok">● ONLINE</span>
+            </div>
+
+            <div class="diagnostic">
+                <span>ACTUATORS</span>
+                <span class="ok">● ONLINE</span>
+            </div>
+
+            <div class="diagnostic">
+                <span>WEB SYSTEM</span>
+                <span class="ok">● READY</span>
+            </div>
+
+            <div class="diagnostic">
+                <span>NETWORK</span>
+                <span class="ok">● CONNECTED</span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM -->
+    <div class="bottom-status">
+        <span>IRON SPIDER DIGITAL TWIN</span>
+        <span>TELEMETRY: SIMULATED</span>
+    </div>
+
+</div>
+
+<script type="module" src="script.js"></script>
 
 </body>
 </html>
